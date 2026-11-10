@@ -21,7 +21,7 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 app.UseCors("AngularDev");   // must come before UseAuthorization / MapControllers
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Environment.EnvironmentName == "FT")
 {
     app.UseSwagger();
     app.UseSwaggerUI();

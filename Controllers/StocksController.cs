@@ -61,9 +61,9 @@ public class StocksController : ControllerBase
             stock.ChangePercent = dto.ChangePercent.Value;
 
         if (!string.IsNullOrWhiteSpace(dto.CompanyName))
-            stock.CompanyName = dto.CompanyName;
+            stock.Name = dto.CompanyName;
 
-        stock.LastUpdated = DateTime.UtcNow;
+        stock.Created_At = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
         return NoContent();
@@ -96,9 +96,9 @@ public class StocksController : ControllerBase
                 stock.ChangePercent = update.ChangePercent.Value;
 
             if (!string.IsNullOrWhiteSpace(update.CompanyName))
-                stock.CompanyName = update.CompanyName;
+                stock.Name = update.CompanyName;
 
-            stock.LastUpdated = DateTime.UtcNow;
+            stock.Updated_At = DateTime.UtcNow;
             updated++;
         }
 

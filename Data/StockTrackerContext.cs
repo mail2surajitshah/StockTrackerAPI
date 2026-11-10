@@ -14,9 +14,28 @@ public class StockTrackerContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
+        // base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<Stock_Master>()
-            .ToTable("Stock_Master");
+        // modelBuilder.Entity<Stock_Master>()
+        // .ToTable("stock_master", "public");
+    base.OnModelCreating(modelBuilder);
+
+    modelBuilder.Entity<Stock_Master>(entity =>
+    {
+        entity.ToTable("stock_master", "public");
+
+        entity.HasKey(x => x.Id);
+
+        entity.Property(x => x.Id).HasColumnName("id");
+        entity.Property(x => x.Symbol).HasColumnName("symbol");
+        entity.Property(x => x.Name).HasColumnName("name");
+        entity.Property(x => x.Quantity).HasColumnName("quantity");
+        entity.Property(x => x.Price).HasColumnName("price");
+        entity.Property(x => x.ChangePercent).HasColumnName("changepercent");
+        entity.Property(x => x.ChangePercent).HasColumnName("changepercent");
+        entity.Property(x => x.Created_At).HasColumnName("created_at");
+        entity.Property(x => x.Updated_At).HasColumnName("updated_at");
+    });
+        
     }
 }

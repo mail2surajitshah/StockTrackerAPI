@@ -1,24 +1,19 @@
+# Build stage
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY StockTrackerAPI.csproj ./
-RUN dotnet restore StockTrackerAPI.csproj
+COPY ["StockTrackerAPI.csproj", "./"]
+RUN dotnet restore
 
-COPY . ./
-RUN dotnet publish StockTrackerAPI.csproj \
-    -c Release \
-    -o /app/publish \
-    --no-restore \
-    /p:UseAppHost=false
+COPY . .
+RUN dotnet publish -c Release -o /app/publish --no-restore
 
+# Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
+COPY --from=build /app/publish .
 
-ENV ASPNETCORE_HTTP_PORTS=8080
-EXPOSE 8080
-
-COPY --from=build /app/publish ./
-
-USER app
+ENV ASPNETCORE_URLS=http://+:5191
+EXPOSE 5191
 
 ENTRYPOINT ["dotnet", "StockTrackerAPI.dll"]

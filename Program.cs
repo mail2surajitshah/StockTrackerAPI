@@ -8,8 +8,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContextPool<StockTrackerContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("StockTrackerDb")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("StockTrackerDb")));
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularDev", policy =>

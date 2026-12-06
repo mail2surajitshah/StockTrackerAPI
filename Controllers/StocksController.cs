@@ -35,15 +35,46 @@ public class StocksController : ControllerBase
         return stock;
     }
 
-    // POST: api/stocks
-    [HttpPost]
-    public async Task<ActionResult<Stock_Master>> CreateStock(Stock_Master stock)
-    {
-        _context.Stocks.Add(stock);
-        await _context.SaveChangesAsync();
+    // // POST: api/stocks
+    // [HttpPost]
+    // public async Task<ActionResult<Stock_Master>> CreateStock(Stock_Master stock)
+    // {
+    //     _context.Stocks.Add(stock);
+    //     await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetStock), new { id = stock.Id }, stock);
+    //     return CreatedAtAction(nameof(GetStock), new { id = stock.Id }, stock);
+    // }
+    // POST: api/stocks
+[HttpPost]
+public async Task<ActionResult<Stock_Master>> CreateStock(Stock_Master stock)
+{
+    if (string.IsNullOrWhiteSpace(stock.Symbol))
+    {
+        return BadRequest(new { message = "Stock symbol is required." });
     }
+
+    stock.Symbol = stock.Symbol.Trim().ToUpperInvariant();
+
+    var symbolExists = await _context.Stocks
+        .AnyAsync(s => s.Symbol == stock.Symbol);
+
+    if (symbolExists)
+    {
+        return Conflict(new
+        {
+            message = $"A stock with symbol '{stock.Symbol}' already exists."
+        });
+    }
+
+    _context.Stocks.Add(stock);
+    await _context.SaveChangesAsync();
+
+    return CreatedAtAction(
+        nameof(GetStock),
+        new { id = stock.Id },
+        stock
+    );
+}
 
     // PUT: api/stocks/5
     [HttpPut("{id:int}")]

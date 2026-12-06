@@ -125,3 +125,4 @@ E:\Learning\StockTrackerApp - git\StockTrackerAPI\obj\Debug\net10.0\StockTracker
 E:\Learning\StockTrackerApp - git\StockTrackerAPI\obj\Debug\net10.0\StockTrackerAPI.genruntimeconfig.cache
 E:\Learning\StockTrackerApp - git\StockTrackerAPI\obj\Debug\net10.0\ref\StockTrackerAPI.dll
 E:\Learning\StockTrackerApp - git\StockTrackerAPI\obj\Debug\net10.0\StockTrackerAPI.sourcelink.json
+E:\Learning\StockTrackerApp - git\StockTrackerAPI\bin\Debug\net10.0\appsettings.FT.json

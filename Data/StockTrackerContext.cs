@@ -11,7 +11,8 @@ public class StockTrackerContext : DbContext
         : base(options) { }
 
     public DbSet<Stock_Master> Stocks => Set<Stock_Master>();
-
+    public DbSet<WatchlistItem> Watchlist { get; set; }
+    // public DbSet<WatchlistItem> Watchlist => Set<my_watchlist>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // base.OnModelCreating(modelBuilder);

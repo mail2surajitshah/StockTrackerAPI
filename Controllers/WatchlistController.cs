@@ -10,7 +10,7 @@ public record AddWatchlistRequest(
     string Name,
     decimal? Price,
     int? Quantity,
-    string? ChangePercent);
+    decimal? ChangePercent);
 
 [ApiController]
 [Route("api/[controller]")]

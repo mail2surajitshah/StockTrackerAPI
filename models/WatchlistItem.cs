@@ -28,9 +28,8 @@ public class WatchlistItem
     public int? Quantity { get; set; }
 
     // The column name is spelled "chenge_percent" in your table
-    [Column("changepercent")]
-    [MaxLength(50)]
-    public string? ChangePercent { get; set; }
+    [Column("ChangePercent", TypeName = "numeric(18,2)")]
+    public decimal ? ChangePercent { get; set; }
 
     [Column("created_at")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
